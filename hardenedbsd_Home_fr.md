@@ -11,19 +11,19 @@ La documentation relative à ces deux outils sera abordée ultérieurement.
 
 ## Table des matières
 
-* [Historique](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#history)
-* [Fonctionnalités](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#features)
-* [Options génériques du noyau](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#generic-kernel-options)
-* [Durcissement du système générique](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#generic-system-hardening)
-* [Randomisation de la disposition de l'espace d'adressage (ASLR)](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#address-space-layout-randomization-aslr)
-* [PaX SEGVGUARD](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#pax-segvguard)
-* [PAGEEXEC et MPROTECT (alias, NOEXEC)](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#pageexec-and-mprotect-aka-noexec)
-* [SafeStack](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#safestack)
-* [Contrôle d'intégrité des flux (CFI)](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#control-flow-integrity-cfi)
-* [hbsdcontrol](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#hbsdcontrol)
-* [Administration de la sécurité (secadm)](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#security-administration-secadm)
-* [Contribuer à HardenedBSD](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#contributing-to-hardenedbsd)
-* [Mise à jour d'HardenedBSD](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#updating-hardenedbsd)
+* [Historique](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#history)
+* [Fonctionnalités](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#features)
+* [Options génériques du noyau](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#generic-kernel-options)
+* [Durcissement du système générique](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#generic-system-hardening)
+* [Randomisation de la disposition de l'espace d'adressage (ASLR)](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#address-space-layout-randomization-aslr)
+* [PaX SEGVGUARD](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#pax-segvguard)
+* [PAGEEXEC et MPROTECT (alias, NOEXEC)](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#pageexec-and-mprotect-aka-noexec)
+* [SafeStack](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#safestack)
+* [Contrôle d'intégrité des flux (CFI)](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#control-flow-integrity-cfi)
+* [hbsdcontrol](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#hbsdcontrol)
+* [Administration de la sécurité (secadm)](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#security-administration-secadm)
+* [Contribuer à HardenedBSD](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#contributing-to-hardenedbsd)
+* [Mise à jour d'HardenedBSD](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#updating-hardenedbsd)
 
 ## Historique
 
@@ -488,7 +488,7 @@ Voici les options disponibles pour pax :
 |-----------------------|---------------|---------------|-------------------------------------------------------------------------------|
 | path			| Nécessaire	| Chaîne de caractères	| Chemin entièrement qualifié de l'exécutable					|
 | aslr			| Optionnel	| Booléen	| Bascule ASLR									|
-| disallow_map32bit	| Optionnel	| Booléen	| Basculer la possibilité d'utiliser le MAP_32BIT [mmap(2)](https://www.freebsd.org/cgi/man.cgi?query=mmap&sektion=2&manpath=freebsd-release-ports) sur les systèmes 64 bits	|
+| disallow_map32bit	| Optionnel	| Booléen	| Basculer la possibilité d'utiliser le MAP_32BIT [mmap(2)](https://www.freebsd.org/cgi/man.cgi?query=mmap&sektion=2&manpath=freebsd-release-ports) sur les systèmes 64 bits	|
 | mprotect		| Optionnel	| Booléen	| Basculer les restrictions mprotect					|
 | pageexec		| Optionnel	| Booléen	| Basculer les restrictions pageexec				|
 | segvguard		| Optionnel	| Booléen	| Bascule SEGVGUARD								|
@@ -514,7 +514,7 @@ Voici les options d'integriforce disponibles :
 | Option           	| Besoin	| Type		| Description									|
 |-----------------------|---------------|---------------|-------------------------------------------------------------------------------|
 | path			| Nécessaire	| Chaîne de caractères	| Chemin entièrement qualifié de l'exécutable ou de la bibliothèque partagée.			|
-| hash			| Nécessaire	| Chaîne de caractères	| hachage [sha1(1)](https://www.freebsd.org/cgi/man.cgi?query=sha1&sektion=1&manpath=freebsd-release-ports) ou [sha256(1)](https://www.freebsd.org/cgi/man.cgi?query=sha256&sektion=1&manpath=freebsd-release-ports) du fichier						|
+| hash			| Nécessaire	| Chaîne de caractères	| hachage [sha1(1)](https://www.freebsd.org/cgi/man.cgi?query=sha1&sektion=1&manpath=freebsd-release-ports) ou [sha256(1)](https://www.freebsd.org/cgi/man.cgi?query=sha256&sektion=1&manpath=freebsd-release-ports) du fichier						|
 | type			| Nécessaire	| Chaîne de caractères	| Type de hachage. Soit "sha1" ou "sha256".					|
 | mode			| Nécessaire	| Chaîne de caractères	| Soit "soft" ou "hard". En mode doux, si le hachage ne correspond pas, un avertissement est imprimé dans le syslog et l'exécution est autorisée. En mode hard, si le hachage ne correspond pas, une erreur est imprimée dans syslog et l'exécution est refusée |
 
@@ -617,4 +617,4 @@ Ainsi, la génération d'une différence entre les deux fichiers de configuratio
  baseurl="http://updates.hardenedbsd.org/pub/HardenedBSD/updates/${branch}/$(uname -m)"
 ```
 
-[retour au début](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#)
+[retour au début](https://git.hardenedbsd.org/hardenedbsd/HardenedBSD/-/wikis/Home_fr#)
