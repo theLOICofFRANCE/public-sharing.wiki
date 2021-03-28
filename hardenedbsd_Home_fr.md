@@ -117,21 +117,21 @@ refusée si elle est utilisée par un utilisateur non root ou emprisonné.
 Il s'agit des valeurs qui sont modifiés par rapport à leurs valeurs par défaut initiales
 lorsque `PAX_HARDENING` est activé dans le noyau :
 
-|                  Node                 |                                   Description                                  |   Type  | Original Value |              Hardened Value             |
+|                  Nœud                 |                                   Description                                  |   Type  | Valeur originale |              Valeur durcie             |
 |:-------------------------------------:|:------------------------------------------------------------------------------:|:-------:|:--------------:|:---------------------------------------:|
-| kern.msgbuf_show_timestamp            | Afficher l'horodatage dans msgbuf                                              | Integer | 0              | 1                                       |
-| kern.randompid                        | PID aléatoire                                                                  | Integer | 0, read+write  | Aléa au démarrage et en lecture seule   |
-| net.inet.ip.random_id                 | Attribuer des valeurs ID IP aléatoires                                         | Integer | 0              | 1                                       |
-| net.inet6.ip6.use_deprecated          | Permettre l'utilisation d'adresses dont la durée de vie préférée a expiré      | Integer | 1              |  0                                      |
-| net.inet6.ip6.use_tempaddr            | Utiliser les adresses IPv6 temporaires avec SLAAC                              | Integer | 0              | 1                                       |
-| net.inet6.ip6.prefer_tempaddr         | Préfère l'adresse IPv6 temporaire générée en dernier                           | Integer | 0              | 1                                       |
-| security.bsd.see_other_gids           | Les processus non privilégiés peuvent voir des sujets/objets d'un différent gid| Integer | 1              |  0                                      |
-| security.bsd.see_other_uids           | Les processus non privilégiés peuvent voir des sujets/objets d'un différent uid| Integer | 1              | 0                                       |
-| security.bsd.hardlink_check_gid       | Les processus non privilégiés ne peuvent pas créer de liens en dur avec des fichiers appartenant à d'autres groupes | Integer | 0              | 1                                       |
-| security.bsd.hardlink_check_uid       | Les processus non privilégiés ne peuvent pas créer de liens en dur vers des fichiers appartenant à d'autres utilisateurs  | Integer | 0              | 1                                       |
-| security.bsd.stack_guard_page         | Insérez la page de garde de pile avant les segments pouvant être agrandis                         | Integer | 0              | 1                                       |
-| security.bsd.unprivileged_proc_debug  | Les processus non privilégiés peuvent utiliser des moyens de débogage et de traçage des processus        | Integer | 1              | 0                                       |
-| security.bsd.unprivileged_read_msgbuf | Les processus non privilégiés peuvent lire le tampon de messages du noyau                | Integer | 1              | 0                                       |
+| kern.msgbuf_show_timestamp            | Afficher l'horodatage dans msgbuf                                              | Entier | 0              | 1                                       |
+| kern.randompid                        | PID aléatoire                                                                  | Entier | 0, lecture+écriture  | Aléa au démarrage et en lecture seule   |
+| net.inet.ip.random_id                 | Attribuer des valeurs ID IP aléatoires                                         | Entier | 0              | 1                                       |
+| net.inet6.ip6.use_deprecated          | Permettre l'utilisation d'adresses dont la durée de vie préférée a expiré      | Entier | 1              |  0                                      |
+| net.inet6.ip6.use_tempaddr            | Utiliser les adresses IPv6 temporaires avec SLAAC                              | Entier | 0              | 1                                       |
+| net.inet6.ip6.prefer_tempaddr         | Préfère l'adresse IPv6 temporaire générée en dernier                           | Entier | 0              | 1                                       |
+| security.bsd.see_other_gids           | Les processus non privilégiés peuvent voir des sujets/objets d'un différent gid| Entier | 1              |  0                                      |
+| security.bsd.see_other_uids           | Les processus non privilégiés peuvent voir des sujets/objets d'un différent uid| Entier | 1              | 0                                       |
+| security.bsd.hardlink_check_gid       | Les processus non privilégiés ne peuvent pas créer de liens en dur avec des fichiers appartenant à d'autres groupes | Entier | 0              | 1                                       |
+| security.bsd.hardlink_check_uid       | Les processus non privilégiés ne peuvent pas créer de liens en dur vers des fichiers appartenant à d'autres utilisateurs  | Entier | 0              | 1                                       |
+| security.bsd.stack_guard_page         | Insérez la page de garde de pile avant les segments pouvant être agrandis                         | Entier | 0              | 1                                       |
+| security.bsd.unprivileged_proc_debug  | Les processus non privilégiés peuvent utiliser des moyens de débogage et de traçage des processus        | Entier | 1              | 0                                       |
+| security.bsd.unprivileged_read_msgbuf | Les processus non privilégiés peuvent lire le tampon de messages du noyau                | Entier | 1              | 0                                       |
 
 ## Randomisation de la disposition de l'espace d'adressage (ASLR)
 
@@ -192,7 +192,7 @@ l'utilisateur veut introduire dans le delta. La quantité d'entropie peut être
 modifiée dans la configuration du noyau et via les paramètres de démarrage (`loader.conf(5)`).
 Par défaut, HardenedBSD utilise la quantité d'entropie suivante :
 
-| Delta         | 32-bit  | 64-bit  | Compat  | Tunable                         | Compat Tunable                      | Kernel Option                   | Compat Kernel Option                |
+| Delta         | 32-bit  | 64-bit  | Compat  | Tunable                         | Compat Tunable                      | Option du noyau                   | Compat Option du noyau                |
 |---------------|---------|---------|---------|---------------------------------|-------------------------------------|---------------------------------|-------------------------------------|
 | mmap          | 14 bits | 30 bits | 14 bits | hardening.pax.aslr.mmap_len     | hardening.pax.aslr.compat.mmap_len  | PAX_ASLR_DELTA_MMAP_DEF_LEN     | PAX_ASLR_COMPAT_DELTA_MMAP_DEF_LEN  |
 | Stack         | 14 bits | 42 bits | 14 bits | hardening.pax.aslr.stack_len    | hardening.pax.aslr.compat.stack_len | PAX_ASLR_DELTA_STACK_DEF_LEN    | PAX_ASLR_COMPAT_DELTA_STACK_DEF_LEN |
@@ -445,7 +445,7 @@ ou en utilisant les ports de HardenedBSD :
 # make install clean
 ```
 
-### Configuring secadm
+### Configuration de secadm
 
 Par défaut, secadm recherche un fichier de configuration à l'adresse suivante
 `/usr/local/etc/secadm.rules`. Dans le cadre de cette documentation,
@@ -488,13 +488,13 @@ Voici les options disponibles pour pax :
 
 | Option           	| Besoin	| Type		| Description									|
 |-----------------------|---------------|---------------|-------------------------------------------------------------------------------|
-| path			| Required	| String	| Fully-qualified path of the executable					|
-| aslr			| Optional	| Boolean	| Toggle ASLR									|
-| disallow_map32bit	| Optional	| Boolean	| Toggle the ability to use the MAP_32BIT [mmap(2)](https://www.freebsd.org/cgi/man.cgi?query=mmap&sektion=2&manpath=freebsd-release-ports) flag on 64-bit systems	|
-| mprotect		| Optional	| Boolean	| Toggle mprotect restrictions							|
-| pageexec		| Optional	| Boolean	| Toggle pageexec restrictions							|
-| segvguard		| Optional	| Boolean	| Toggle SEGVGUARD								|
-| shlibrandom		| Optional	| Boolean	| Toggle shared library load order randomization				|
+| path			| Nécessaire	| Chaîne de caractères	| Chemin entièrement qualifié de l'exécutable					|
+| aslr			| Optionnel	| Booléen	| Bascule ASLR									|
+| disallow_map32bit	| Optionnel	| Booléen	| Basculer la possibilité d'utiliser le MAP_32BIT [mmap(2)](https://www.freebsd.org/cgi/man.cgi?query=mmap&sektion=2&manpath=freebsd-release-ports) sur les systèmes 64 bits	|
+| mprotect		| Optionnel	| Booléen	| Basculer les restrictions mprotect					|
+| pageexec		| Optionnel	| Booléen	| Basculer les restrictions pageexec				|
+| segvguard		| Optionnel	| Booléen	| Bascule SEGVGUARD								|
+| shlibrandom		| Optionnel	| Booléen	| Basculer la randomisation de l'ordre de chargement des bibliothèques partagées				|
 
 Exemple de configuration pour pax:
 
@@ -511,16 +511,16 @@ secadm {
 }
 ```
 
-These are the available integriforce options:
-
-| Option           	| Requirement	| Type		| Description									|
-|-----------------------|---------------|---------------|-------------------------------------------------------------------------------|
-| path			| Required	| String	| Fully-qualified path of the executable or shared library			|
-| hash			| Required	| String	| [sha1(1)](https://www.freebsd.org/cgi/man.cgi?query=sha1&sektion=1&manpath=freebsd-release-ports) or [sha256(1)](https://www.freebsd.org/cgi/man.cgi?query=sha256&sektion=1&manpath=freebsd-release-ports) hash of the file						|
-| type			| Required	| String	| Type of hash. Either "sha1" or "sha256".					|
-| mode			| Required	| String	| Either "soft" or "hard". In soft mode, if the hash doesn't match, a warning is printed in syslog and execution is allowed. In hard mode, if the hash doesn't match, an error is printed in syslog and execution is denied. |
-
 Voici les options d'integriforce disponibles :
+
+| Option           	| Besoin	| Type		| Description									|
+|-----------------------|---------------|---------------|-------------------------------------------------------------------------------|
+| path			| Nécessaire	| Chaîne de caractères	| Chemin entièrement qualifié de l'exécutable ou de la bibliothèque partagée.			|
+| hash			| Nécessaire	| Chaîne de caractères	| hachage [sha1(1)](https://www.freebsd.org/cgi/man.cgi?query=sha1&sektion=1&manpath=freebsd-release-ports) ou [sha256(1)](https://www.freebsd.org/cgi/man.cgi?query=sha256&sektion=1&manpath=freebsd-release-ports) du fichier						|
+| type			| Nécessaire	| Chaîne de caractères	| Type de hachage. Soit "sha1" ou "sha256".					|
+| mode			| Nécessaire	| Chaîne de caractères	| Soit "soft" ou "hard". En mode doux, si le hachage ne correspond pas, un avertissement est imprimé dans le syslog et l'exécution est autorisée. En mode hard, si le hachage ne correspond pas, une erreur est imprimée dans syslog et l'exécution est refusée |
+
+Exemple de configuration d'integriforce :
 
 ```
 secadm {
@@ -550,7 +550,7 @@ vous soumettez un rapport de bogue, veuillez inclure les informations suivantes:
 
 HardenedBSD utilise trois dépôts pendant le processus de développement :
 
-| Repository		| Purpose						|
+| Dépôt		| Objectif						|
 |-----------------------|-------------------------------------------------------|
 | [HardenedBSD](https://github.com/HardenedBSD/hardenedBSD)		| Dépôt principal de développement				|
 | [HardenedBSD-STABLE](https://github.com/HardenedBSD/hardenedBSD-stable)	| Dépôt des constructions stables (en lecture seule)			|
@@ -558,17 +558,17 @@ HardenedBSD utilise trois dépôts pendant le processus de développement :
 
 Branches de développement HardenedBSD :
 
-| Branch           			| Repository		| Binary Updates| Purpose						|
+| Branche           			| Dépôt		| Mises à jour binaires| Objectif						|
 |---------------------------------------|-----------------------|---------------|-------------------------------------------------------|
-| hardened/current/master		| HardenedBSD		| amd64, arm64	| Main development branch (13-CURRENT)			|
-| hardened/12-stable/master		| HardenedBSD		| amd64		| 12-STABLE development					|
-| hardened/11-stable/master		| HardenedBSD		| amd64		| 11-STABLE development					|
-| hardened/10-stable/master		| HardenedBSD		| amd64		| 10-STABLE development					|
-| hardened/current/drm-next		| HardenedBSD-Playground| amd64		| HardenedBSD 13-CURRENT with drm-next bits merged in	|
-| hardened/current/safestack-arm64	| HardenedBSD-Playground| arm64		| HardenedBSD 13-CURRENT with SafeStack ported to arm64	|
-| hardened/current/cross-dso-cfi	| HardenedBSD-Playground| N/A		| HardenedBSD 13-CURRENT with Cross-DSO-CFI support	|
+| hardened/current/master		| HardenedBSD		| amd64, arm64	| Branche principale de développement (13-CURRENT)			|
+| hardened/12-stable/master		| HardenedBSD		| amd64		| développement 12-STABLE					|
+| hardened/11-stable/master		| HardenedBSD		| amd64		| développement 11-STABLE 					|
+| hardened/10-stable/master		| HardenedBSD		| amd64		| développement 10-STABLE					|
+| hardened/current/drm-next		| HardenedBSD-Playground| amd64		| HardenedBSD 13-CURRENT avec drm-next bits fusionné dans	|
+| hardened/current/safestack-arm64	| HardenedBSD-Playground| arm64		| HardenedBSD 13-CURRENT avec SafeStack porté pour arm64	|
+| hardened/current/cross-dso-cfi	| HardenedBSD-Playground| N/A		| HardenedBSD 13-CURRENT avec le support de Cross-DSO-CFI	|
 
-## Updating HardenedBSD
+## Mise à jour de HardenedBSD
 
 HardenedBSD n'utilise pas
 [freebsd-update(8)](https://www.freebsd.org/cgi/man.cgi?query=freebsd-update&sektion=8&manpath=freebsd-release-ports).
@@ -619,4 +619,4 @@ Ainsi, la génération d'une différence entre les deux fichiers de configuratio
  baseurl="http://updates.hardenedbsd.org/pub/HardenedBSD/updates/${branch}/$(uname -m)"
 ```
 
-[back to top](https://github.com/HardenedBSD/hardenedBSD/wiki#)
+[retour au début](https://github.com/HardenedBSD/hardenedBSD/wiki#)
