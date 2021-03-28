@@ -11,19 +11,19 @@ La documentation relative à ces deux outils sera abordée ultérieurement.
 
 ## Table des matières
 
-* [Historique](https://github.com/HardenedBSD/hardenedBSD/wiki#history)
-* [Fonctionnalités](https://github.com/HardenedBSD/hardenedBSD/wiki#features)
-* [Options génériques du noyau](https://github.com/HardenedBSD/hardenedBSD/wiki#generic-kernel-options)
-* [Durcissement du système générique](https://github.com/HardenedBSD/hardenedBSD/wiki#generic-system-hardening)
-* [Randomisation de la disposition de l'espace d'adressage (ASLR)](https://github.com/HardenedBSD/hardenedBSD/wiki#address-space-layout-randomization-aslr)
-* [PaX SEGVGUARD](https://github.com/HardenedBSD/hardenedBSD/wiki#pax-segvguard)
-* [PAGEEXEC et MPROTECT (alias, NOEXEC)](https://github.com/HardenedBSD/hardenedBSD/wiki#pageexec-and-mprotect-aka-noexec)
-* [SafeStack](https://github.com/HardenedBSD/hardenedBSD/wiki#safestack)
-* [Contrôle d'intégrité des flux (CFI)](https://github.com/HardenedBSD/hardenedBSD/wiki#control-flow-integrity-cfi)
-* [hbsdcontrol](https://github.com/HardenedBSD/hardenedBSD/wiki#hbsdcontrol)
-* [Administration de la sécurité (secadm)](https://github.com/HardenedBSD/hardenedBSD/wiki#security-administration-secadm)
-* [Contribuer à HardenedBSD](https://github.com/HardenedBSD/hardenedBSD/wiki#contributing-to-hardenedbsd)
-* [Mise à jour d'HardenedBSD](https://github.com/HardenedBSD/hardenedBSD/wiki#updating-hardenedbsd)
+* [Historique](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#history)
+* [Fonctionnalités](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#features)
+* [Options génériques du noyau](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#generic-kernel-options)
+* [Durcissement du système générique](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#generic-system-hardening)
+* [Randomisation de la disposition de l'espace d'adressage (ASLR)](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#address-space-layout-randomization-aslr)
+* [PaX SEGVGUARD](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#pax-segvguard)
+* [PAGEEXEC et MPROTECT (alias, NOEXEC)](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#pageexec-and-mprotect-aka-noexec)
+* [SafeStack](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#safestack)
+* [Contrôle d'intégrité des flux (CFI)](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#control-flow-integrity-cfi)
+* [hbsdcontrol](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#hbsdcontrol)
+* [Administration de la sécurité (secadm)](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#security-administration-secadm)
+* [Contribuer à HardenedBSD](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#contributing-to-hardenedbsd)
+* [Mise à jour d'HardenedBSD](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#updating-hardenedbsd)
 
 ## Historique
 
@@ -617,4 +617,4 @@ Ainsi, la génération d'une différence entre les deux fichiers de configuratio
  baseurl="http://updates.hardenedbsd.org/pub/HardenedBSD/updates/${branch}/$(uname -m)"
 ```
 
-[retour au début](https://github.com/HardenedBSD/hardenedBSD/wiki#)
+[retour au début](https://git-01.md.hardenedbsd.org/HardenedBSD/HardenedBSD/wiki#)
