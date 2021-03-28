@@ -9,8 +9,6 @@ Certaines des fonctionnalités de HardenedBSD peuvent être activées par
 application et par prison en utilisant secadm ou hbsdcontrol.
 La documentation relative à ces deux outils sera abordée ultérieurement.
 
-Ce wiki a été porté à partir de la section 14 du [Manuel HardenedBSD](https://hardenedbsd.org/content/hardenedbsd-handbook).
-
 ## Table des matières
 
 * [Historique](https://github.com/HardenedBSD/hardenedBSD/wiki#history)
